@@ -19,6 +19,31 @@ Input is UTF-8 CSV (BOM accepted). The default columns are `strain,stress_mpa`; 
 
 **An order check is not a finding about material quality.** Instrument jitter, unloading, data-preparation errors and other effects can look similar in this report. A pass does not establish a valid elastic fit or justify a proof-stress estimate.
 
+## Pass a checked curve to YieldTrace
+
+Two distinct decimal strains may collapse to one binary64 number. The
+`binary64` section lists collapsed increases, overflow and nonzero values
+rounded to zero, alongside the independent decimal-order result. The normal
+JSON audit continues to use decimal order for its exit status.
+
+If the input is already in engineering strain fractions and MPa, use
+`--format yieldtrace` for a single selected specimen. The command validates
+the full curve before printing anything. It rejects a non-increasing curve,
+fewer than three samples and the reported precision problems. A failed
+handoff exits 2 with empty standard output. No units are converted.
+
+```sh
+python strain_ledger.py examples/two-runs.csv --group-column specimen --only R --format yieldtrace > selected.csv
+python ../yieldtrace/yieldtrace.py selected.csv --fit-end 0.0015
+```
+
+The second command assumes a sibling [YieldTrace](https://github.com/DamienHarry/yieldtrace)
+checkout. In this synthetic file the crossing is bracketed by samples 6 and 7,
+original lines **10 and 12**. Try specimen Q to see a blocked export. The CSV
+includes the selected strain, stress and original record start lines, with
+specimen names and notes omitted. It still contains raw measurements. Write
+to a new file and keep it private.
+
 ## Reproduce a measured example without bundling the data
 
 Download the **[UC Berkeley 2024 teaching CSV](https://stat151a.berkeley.edu/spring-2024/datasets/data.html#aluminum-dataset)** using the aluminum section’s “Link to csv”. The checked derivative’s SHA-256 is `e648e0bf4d4c5ee931245a252b59786c8dee608255fded09919d3d309232073c`. It is an aggregate teaching file, not a hash of the original individual measurements.

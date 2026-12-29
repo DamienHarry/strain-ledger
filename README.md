@@ -55,11 +55,11 @@ python strain_ledger.py aluminum_dataset.csv --strain-column Strain \
   --only T_020_A_3_003_025_05.csv --limit 1
 ```
 
-| Specimen (lot A, 20 °C, uniaxial) | Samples | Decreasing pairs | First pair (CSV lines) |
-| --- | ---: | ---: | ---: |
-| T_020_A_1_001_022_03 | 614 | 11 | 62107–62108 |
-| T_020_A_2_002_024_04 | 645 | 9 | 62720–62721 |
-| T_020_A_3_003_025_05 | 630 | 14 | 63367–63368 |
+All three specimens are from lot A, tested in uniaxial tension at 20 °C.
+
+- `T_020_A_1_001_022_03` has 614 samples and 11 decreasing pairs. The first decrease is on CSV lines 62107–62108.
+- `T_020_A_2_002_024_04` has 645 samples and 9 decreasing pairs. The first decrease is on CSV lines 62720–62721.
+- `T_020_A_3_003_025_05` has 630 samples and 14 decreasing pairs. The first decrease is on CSV lines 63367–63368.
 
 All three were also rejected by YieldTrace after extracting only the strain and stress columns in original order. No proof stress was estimated. The measured data are from [Michael Shields, Mendeley Data v2](https://doi.org/10.17632/rd6jm9tyb6.2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); see the [measurement paper by B. S. Aakash, JohnPatrick Connors and Michael D. Shields](https://doi.org/10.1016/j.dib.2019.104085). This repo includes only its own synthetic input.
 

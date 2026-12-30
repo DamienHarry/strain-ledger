@@ -97,7 +97,9 @@ All three specimens are from lot A, tested in uniaxial tension at 20 °C.
 - `T_020_A_2_002_024_04` has 645 samples and 9 decreasing pairs. The first decrease is on CSV lines 62720–62721.
 - `T_020_A_3_003_025_05` has 630 samples and 14 decreasing pairs. The first decrease is on CSV lines 63367–63368.
 
-All three were also rejected by YieldTrace after extracting only the strain and stress columns in original order. No proof stress was estimated. The measured data are from [Michael Shields, Mendeley Data v2](https://doi.org/10.17632/rd6jm9tyb6.2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); see the [measurement paper by B. S. Aakash, JohnPatrick Connors and Michael D. Shields](https://doi.org/10.1016/j.dib.2019.104085). This repo includes only its own synthetic input.
+All three were also rejected by YieldTrace after extracting only the strain and stress columns in original order. No proof stress was estimated. The measured data are from [Michael Shields, Mendeley Data v2](https://doi.org/10.17632/rd6jm9tyb6.2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). This repo includes only its own synthetic input.
+
+For the specimen naming scheme and the test setup, read the [paper by B. S. Aakash, JohnPatrick Connors and Michael D. Shields](https://doi.org/10.1016/j.dib.2019.104085) or the [open full text on PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC6603851/).
 
 ### Check how far the reversals reach
 

@@ -53,6 +53,8 @@ python check_berkeley.py aluminum_dataset.csv --compare
 
 上述统计仅看应变。导出时还会检查应力。全部 154 组中，153 组共 127,335 条读数可形成完整复核文件。第 66575–66578 行的应力是 `NA`，因此所属试样的全部 439 条记录都不导出。本例没有计算实测材料性能。
 
-原始数据来自 [Michael Shields，Mendeley Data v2](https://doi.org/10.17632/rd6jm9tyb6.2)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。另见 [B. S. Aakash、JohnPatrick Connors 和 Michael D. Shields 的论文](https://doi.org/10.1016/j.dib.2019.104085)及[英文版校验方法](README.md#reproduce-a-measured-example-without-bundling-the-data)。
+原始数据来自 [Michael Shields，Mendeley Data v2](https://doi.org/10.17632/rd6jm9tyb6.2)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。[英文版复现说明](README.md#reproduce-a-measured-example-without-bundling-the-data)列出了校验步骤。
+
+试样编号和试验条件见 [B. S. Aakash、JohnPatrick Connors 和 Michael D. Shields 的论文](https://doi.org/10.1016/j.dib.2019.104085)，也可直接阅读 [PubMed Central 开放全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6603851/)。
 
 [代码采用 MIT 许可](LICENSE)

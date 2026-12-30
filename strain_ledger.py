@@ -147,6 +147,23 @@ def yieldtrace_csv(data, strain="strain", stress="stress_mpa", group=None, only=
     return output.getvalue()
 
 
+def order_report(data, strain="strain", stress="stress_mpa", group=None, only=None, *,
+                 limit=10, focus=None, case=False):
+    """Compare possible measurement orders separately from the strict handoff."""
+    from order_review import Selection, review
+    if group is not None and (not only or len(only) != 1):
+        raise ValueError("Select exactly one specimen with --only for an order review")
+    keep = Selection()
+    result = audit(data, strain, stress, group, only, limit=0, collect=keep)
+    report = review(keep.rows, limit=limit, focus=focus, case=case)
+    if case:
+        return report
+    curve, = result["curves"].values()
+    return {"format": "strain-review/1", "order": curve["status"],
+            "equal_pairs": curve["equal_pairs"], "decreasing_pairs": curve["decreasing_pairs"],
+            "binary64": curve["binary64"], **report}
+
+
 def read_data(path):
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
@@ -163,12 +180,20 @@ def main():
     p.add_argument("--group-column",help="Check each specimen separately in acquisition order")
     p.add_argument("--only",action="append",help="Select an exact specimen identifier; repeat as needed")
     p.add_argument("--limit",type=int,default=10,help="Number of example pairs per curve")
-    p.add_argument("--format", choices=("json", "yieldtrace"), default="json",
-                   help="yieldtrace emits one compatible curve without labels, retaining source line numbers")
+    p.add_argument("--format", choices=("json", "yieldtrace", "review", "order-case"), default="json",
+                   help="review counts longest increasing paths, order-case keeps all raw readings for sensitivity analysis")
+    p.add_argument("--focus-line", type=int, help="In review mode, inspect a physical CSV start line")
     args = p.parse_args()
     try:
         selected = (read_data(args.csv), args.strain_column, args.stress_column,
                     args.group_column, set(args.only or []))
+        if args.focus_line is not None and args.format != "review":
+            raise ValueError("--focus-line is only available with --format review")
+        if args.format in ("review", "order-case"):
+            case = args.format == "order-case"
+            result = order_report(*selected, limit=args.limit, focus=args.focus_line, case=case)
+            print(json.dumps(result, indent=None if case else 2, ensure_ascii=True))
+            return 0 if case or result["order"] == "strictly_increasing" else 1
         if args.format == "yieldtrace":
             if args.only and len(args.only) > 1:
                 raise ValueError("Choose exactly one specimen for YieldTrace")

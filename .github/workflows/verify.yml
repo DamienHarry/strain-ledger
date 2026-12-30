@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    name: Check measurement order and safe CSV handoff
+    name: Check strain order, membership and measurement handoff
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,5 +19,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
-      - run: python -B -m unittest test_strain_ledger.py
+      - run: python -B -m unittest test_order.py test_strain_ledger.py
+      - run: python -B strain_ledger.py examples/branches.csv --format order-case
       - run: python -B strain_ledger.py examples/two-runs.csv --group-column specimen --only R --format yieldtrace

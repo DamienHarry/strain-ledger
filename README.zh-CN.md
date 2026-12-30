@@ -33,11 +33,11 @@ python strain_ledger.py examples/branches.csv --format review --focus-line 8
 
 ```sh
 python strain_ledger.py examples/synthetic.csv --group-column specimen
-python strain_ledger.py examples/branches.csv --format order-case > review.json
+python strain_ledger.py examples/branches.csv --format order-case > strain-order.json
 python strain_ledger.py examples/two-runs.csv --group-column specimen --only R --format yieldtrace > selected.csv
 ```
 
-请写到新文件，并妥善保管。Windows 下可以在命令提示符或 PowerShell 7.4 及以上版本运行重定向。将 `review.json` 导入[单文件页面](https://damienharry.github.io/DamienHarry/demos/yieldtrace/#branches-zh)复核第 8 行。含该行时为 335.14 或 336.84 MPa，不含时为 315.94 MPa。结果来自合成示例，只用于说明顺序对分析的影响。
+请写到新文件，并妥善保管。Windows 下可以在命令提示符或 PowerShell 7.4 及以上版本运行重定向。将 `strain-order.json` 导入[单文件页面](https://damienharry.github.io/DamienHarry/demos/yieldtrace/#branches-zh)复核第 8 行。含该行时为 335.14 或 336.84 MPa，不含时为 315.94 MPa。结果来自合成示例，只用于说明顺序对分析的影响。
 
 输入为 UTF-8 CSV，默认列名 `strain,stress_mpa`。用于 YieldTrace 时，应变使用工程应变小数，应力单位为 MPa，程序不会换算。分组检查使用 `--group-column`，三个单试样模式还需用 `--only` 指定一个试样。原始文件上限 32 MiB、50 万条记录，最多选取 2,000 个试样。路径复核每次最多 5 万条读数。[交接文件限制](docs/order.md#passing-measurements-onward)。
 

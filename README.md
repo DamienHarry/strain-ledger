@@ -40,8 +40,8 @@ Every path uses lines 2–5 and 10–11. The review gives the maximum possible l
 **To explore sensitivity**, export all readings to a new file and open it in [YieldTrace](https://damienharry.github.io/DamienHarry/demos/yieldtrace/#branches). With the example settings, the two paths through line 8 yield 335.14 and 336.84 MPa. The other yields 315.94 MPa. All three share the same fit. No sorting or interpolation happens in Strain Ledger.
 
 ```sh
-python strain_ledger.py examples/branches.csv --format order-case > review.json
-node ../yieldtrace/order.cjs review.json --keep 8 --counts
+python strain_ledger.py examples/branches.csv --format order-case > strain-order.json
+node ../yieldtrace/order.cjs strain-order.json --keep 8 --counts
 ```
 
 The second command is optional. It uses a sibling YieldTrace checkout and Node.js 22+. On Windows, use Command Prompt or PowerShell 7.4+ for UTF-8 redirection.
